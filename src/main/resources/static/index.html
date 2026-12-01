@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Tarefas</title>
+	<link rel="stylesheet" href="style.css">
+	<script src="app.js" defer></script>
+</head>
+<body>
+<header class="topo">
+	<h1>Minhas tarefas</h1>
+	<nav>
+		<a href="/docs" target="_blank" rel="noopener">Swagger</a>
+		<a href="/v3/api-docs" target="_blank" rel="noopener">OpenAPI</a>
+	</nav>
+</header>
+
+<main>
+	<section class="painel" aria-labelledby="titulo-form">
+		<h2 id="titulo-form">Nova tarefa</h2>
+		<form id="form" novalidate>
+			<input type="hidden" id="id">
+			<label>Titulo
+				<input id="title" name="title" maxlength="100" placeholder="Ex.: Estudar Spring" required>
+			</label>
+			<label>Descricao
+				<textarea id="description" name="description" maxlength="500" rows="3"></textarea>
+			</label>
+			<div class="linha">
+				<label>Status
+					<select id="status" name="status">
+						<option value="PENDING">PENDING</option>
+						<option value="IN_PROGRESS">IN_PROGRESS</option>
+						<option value="DONE">DONE</option>
+					</select>
+				</label>
+				<label>Prioridade
+					<select id="priority" name="priority">
+						<option value="LOW">LOW</option>
+						<option value="MEDIUM" selected>MEDIUM</option>
+						<option value="HIGH">HIGH</option>
+					</select>
+				</label>
+				<label>Data limite
+					<input id="dueDate" name="dueDate" type="date">
+				</label>
+			</div>
+			<div class="acoes">
+				<button type="submit" id="salvar">Criar</button>
+				<button type="button" id="cancelar" class="secundario" hidden>Cancelar edicao</button>
+			</div>
+		</form>
+		<div id="erro" class="erro" role="alert" hidden></div>
+	</section>
+
+	<section class="painel" aria-labelledby="titulo-lista">
+		<div class="cabecalho-lista">
+			<h2 id="titulo-lista">Lista <span id="total" class="total"></span></h2>
+			<div class="filtros">
+				<select id="filtro-status" aria-label="Filtrar por status">
+					<option value="">Todos os status</option>
+					<option value="PENDING">PENDING</option>
+					<option value="IN_PROGRESS">IN_PROGRESS</option>
+					<option value="DONE">DONE</option>
+				</select>
+				<select id="filtro-priority" aria-label="Filtrar por prioridade">
+					<option value="">Todas as prioridades</option>
+					<option value="LOW">LOW</option>
+					<option value="MEDIUM">MEDIUM</option>
+					<option value="HIGH">HIGH</option>
+				</select>
+			</div>
+		</div>
+		<ul id="lista" class="lista"></ul>
+		<p id="vazio" class="vazio" hidden>Nenhuma tarefa encontrada.</p>
+	</section>
+
+	<section class="painel log" aria-labelledby="titulo-log">
+		<h2 id="titulo-log">Ultima requisicao HTTP</h2>
+		<pre id="log">Nenhuma ainda.</pre>
+	</section>
+</main>
+
+<template id="item">
+	<li class="item">
+		<div class="info">
+			<strong class="titulo"></strong>
+			<p class="descricao"></p>
+			<div class="etiquetas">
+				<span class="tag status"></span>
+				<span class="tag prioridade"></span>
+				<span class="tag data"></span>
+				<span class="tag atrasada" hidden>ATRASADA</span>
+			</div>
+		</div>
+		<div class="botoes">
+			<button type="button" class="editar secundario">Editar</button>
+			<button type="button" class="excluir perigo">Excluir</button>
+		</div>
+	</li>
+</template>
+</body>
+</html>

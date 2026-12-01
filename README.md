@@ -16,6 +16,7 @@ Os dados ficam em um banco H2 em memória.
 ./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
 
+- **Tela:** `http://localhost:8080/`, uma página simples (HTML e JS puro, em `src/main/resources/static`) que lista, filtra, cria, edita e exclui tarefas, mostra os erros da API e exibe a última requisição HTTP com status, headers e corpo
 - API: `http://localhost:8080/api/tarefas`
 - Swagger UI: `http://localhost:8080/docs`
 - Console do banco: `http://localhost:8080/h2-console` (JDBC URL `jdbc:h2:mem:tarefas`, usuário `sa`, sem senha)
@@ -64,7 +65,7 @@ src/main/java/tasks/
 
 ### Automatizados (JUnit + MockMvc)
 
-`./mvnw test` roda 26 testes: 24 de integração dos endpoints, 1 da especificação OpenAPI e 1 de contexto.
+`./mvnw test` roda 27 testes: 24 de integração dos endpoints, 1 da tela, 1 da especificação OpenAPI e 1 de contexto.
 
 | Operação | Sucesso                                    | Falha                                                                          |
 |----------|--------------------------------------------|--------------------------------------------------------------------------------|

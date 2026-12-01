@@ -267,6 +267,16 @@ class TaskControllerTest {
 				.andExpect(jsonPath("$.message").value("Endpoint nao encontrado"));
 	}
 
+	// ---------- Screen ----------
+
+	@Test
+	void root_servesBasicScreen() throws Exception {
+		mvc.perform(get("/index.html"))
+				.andExpect(status().isOk())
+				.andExpect(content().string(containsString("Minhas tarefas")));
+		mvc.perform(get("/app.js")).andExpect(status().isOk());
+	}
+
 	// ---------- Documentation ----------
 
 	@Test
