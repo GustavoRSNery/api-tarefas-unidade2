@@ -8,7 +8,7 @@
 		<version>4.2.0</version>
 		<relativePath/>
 	</parent>
-	<groupId>br.edu.ipog</groupId>
+	<groupId>tasks</groupId>
 	<artifactId>api-tarefas</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>api-tarefas</name>
@@ -17,6 +17,7 @@
 	<properties>
 		<java.version>21</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<springdoc.version>3.0.3</springdoc.version>
 	</properties>
 
 	<dependencies>
@@ -34,6 +35,12 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<!-- Documentacao OpenAPI 3 + Swagger UI (/docs) gerada a partir das anotacoes -->
+		<dependency>
+			<groupId>org.springdoc</groupId>
+			<artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+			<version>${springdoc.version}</version>
 		</dependency>
 		<!-- Banco em memoria + console web para inspecionar os dados -->
 		<dependency>

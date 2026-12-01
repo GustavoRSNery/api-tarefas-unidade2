@@ -58,12 +58,10 @@ if (-not $Newman -and (Tem 'postman')) {
 }
 
 # ---------- 3) Sobe a API ----------
-$jar = Get-ChildItem 'target\api-tarefas-*.jar' -ErrorAction SilentlyContinue | Select-Object -First 1
-if (-not $jar) {
-    Write-Host '==> Empacotando a API' -ForegroundColor Cyan
-    Executar '.\mvnw.cmd' @('-B', '-q', '-DskipTests', 'package')
-    $jar = Get-ChildItem 'target\api-tarefas-*.jar' | Select-Object -First 1
-}
+# Sempre reempacota (incremental): evita testar um jar velho de outro codigo.
+Write-Host '==> Empacotando a API' -ForegroundColor Cyan
+Executar '.\mvnw.cmd' @('-B', '-q', '-DskipTests', 'package')
+$jar = Get-ChildItem 'target\api-tarefas-*.jar' | Select-Object -First 1
 New-Item -ItemType Directory -Force $relatorios | Out-Null
 Write-Host "==> Subindo a API na porta $Porta" -ForegroundColor Cyan
 $api = Start-Process java -ArgumentList @('-jar', $jar.FullName, "--server.port=$Porta") -PassThru -WindowStyle Hidden `

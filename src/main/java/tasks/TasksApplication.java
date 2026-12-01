@@ -1,13 +1,12 @@
-package br.edu.ipog.tarefas;
+package tasks;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class ApiTarefasApplication {
+public class TasksApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(ApiTarefasApplication.class, args);
+		SpringApplication.run(TasksApplication.class, args);
 	}
-
 }

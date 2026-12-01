@@ -59,10 +59,9 @@ else
 fi
 
 # ---------- 3) Sobe a API ----------
-if [ ! -f target/api-tarefas-*.jar ] 2>/dev/null; then
-  echo "==> Empacotando a API"
-  ./mvnw -B -q -DskipTests package
-fi
+# Sempre reempacota (incremental): evita testar um jar velho de outro codigo.
+echo "==> Empacotando a API"
+./mvnw -B -q -DskipTests package
 JAR="$(ls target/api-tarefas-*.jar | head -1)"
 mkdir -p "$RELATORIOS"
 echo "==> Subindo a API na porta $PORTA"

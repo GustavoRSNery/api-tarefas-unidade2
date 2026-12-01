@@ -22,7 +22,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar Spring\",\n  \"descricao\": \"Unidade 2\",\n  \"prioridade\": \"ALTA\",\n  \"dataLimite\": \"2030-12-10\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Estudar Spring\",\n  \"description\": \"Unidade 2\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2030-12-10\"\n}" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
@@ -32,17 +32,17 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": \"ESTUDAR SPRING\" }" },
+            "body": { "mode": "raw", "raw": "{ \"title\": \"ESTUDAR SPRING\" }" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
         {
           "name": "400 - Validação (título curto e data passada)",
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));", "pm.test('lista campos', () => pm.expect(pm.response.json().campos.length).to.eql(2));"] } }],
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));", "pm.test('lista campos', () => pm.expect(pm.response.json().fields.length).to.eql(2));"] } }],
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": \"ab\", \"dataLimite\": \"2000-01-01\" }" },
+            "body": { "mode": "raw", "raw": "{ \"title\": \"ab\", \"dueDate\": \"2000-01-01\" }" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
@@ -52,7 +52,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": " },
+            "body": { "mode": "raw", "raw": "{ \"title\": " },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
@@ -62,7 +62,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Outra tarefa\", \"status\": \"FEITO\" }" },
+            "body": { "mode": "raw", "raw": "{ \"title\": \"Outra tarefa\", \"status\": \"FEITO\" }" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
@@ -72,7 +72,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"id\": 99, \"titulo\": \"Invasora\" }" },
+            "body": { "mode": "raw", "raw": "{ \"id\": 99, \"title\": \"Invasora\" }" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         },
@@ -82,7 +82,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "text/plain" }],
-            "body": { "mode": "raw", "raw": "titulo=x" },
+            "body": { "mode": "raw", "raw": "title=x" },
             "url": "{{baseUrl}}/api/tarefas"
           }
         }
@@ -97,9 +97,9 @@
           "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas" }
         },
         {
-          "name": "200 - Filtrar por status e prioridade",
+          "name": "200 - Filtrar por status e priority",
           "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
-          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas?status=PENDENTE&prioridade=ALTA" }
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas?status=PENDING&priority=HIGH" }
         },
         {
           "name": "400 - Filtro inválido",
@@ -128,21 +128,21 @@
       "item": [
         {
           "name": "200 - Atualizar tarefa",
-          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.test('status atualizado', () => pm.expect(pm.response.json().status).to.eql('EM_ANDAMENTO'));"] } }],
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.test('status atualizado', () => pm.expect(pm.response.json().status).to.eql('IN_PROGRESS'));"] } }],
           "request": {
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar Spring Boot\",\n  \"descricao\": \"Unidade 2 - controladores\",\n  \"status\": \"EM_ANDAMENTO\",\n  \"prioridade\": \"ALTA\",\n  \"dataLimite\": \"2030-12-15\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Estudar Spring Boot\",\n  \"description\": \"Unidade 2 - controladores\",\n  \"status\": \"IN_PROGRESS\",\n  \"priority\": \"HIGH\",\n  \"dueDate\": \"2030-12-15\"\n}" },
             "url": "{{baseUrl}}/api/tarefas/{{id}}"
           }
         },
         {
-          "name": "400 - Sem status e prioridade",
+          "name": "400 - Sem status e priority",
           "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
           "request": {
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Estudar Spring Boot\" }" },
+            "body": { "mode": "raw", "raw": "{ \"title\": \"Estudar Spring Boot\" }" },
             "url": "{{baseUrl}}/api/tarefas/{{id}}"
           }
         },
@@ -152,7 +152,7 @@
           "request": {
             "method": "PUT",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Nada\", \"status\": \"PENDENTE\", \"prioridade\": \"BAIXA\" }" },
+            "body": { "mode": "raw", "raw": "{ \"title\": \"Nada\", \"status\": \"PENDING\", \"priority\": \"LOW\" }" },
             "url": "{{baseUrl}}/api/tarefas/9999"
           }
         }
