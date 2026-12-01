@@ -1,0 +1,192 @@
+{
+  "info": {
+    "name": "API de Tarefas Pessoais",
+    "description": "Casos de sucesso e falha de cada endpoint de /api/tarefas. Rode em ordem (Runner) para que {{id}} seja preenchido pela criação.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080" },
+    { "key": "id", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "POST",
+      "item": [
+        {
+          "name": "201 - Criar tarefa",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('201 Created', () => pm.response.to.have.status(201));",
+            "pm.test('Header Location', () => pm.response.to.have.header('Location'));",
+            "pm.collectionVariables.set('id', pm.response.json().id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar Spring\",\n  \"descricao\": \"Unidade 2\",\n  \"prioridade\": \"ALTA\",\n  \"dataLimite\": \"2030-12-10\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "409 - Título duplicado",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('409 Conflict', () => pm.response.to.have.status(409));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": \"ESTUDAR SPRING\" }" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "400 - Validação (título curto e data passada)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));", "pm.test('lista campos', () => pm.expect(pm.response.json().campos.length).to.eql(2));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": \"ab\", \"dataLimite\": \"2000-01-01\" }" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "400 - JSON malformado",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": " },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "400 - Status inexistente",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Outra tarefa\", \"status\": \"FEITO\" }" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "400 - Campo não permitido (id)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"id\": 99, \"titulo\": \"Invasora\" }" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        },
+        {
+          "name": "415 - Content-Type errado",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('415', () => pm.response.to.have.status(415));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "text/plain" }],
+            "body": { "mode": "raw", "raw": "titulo=x" },
+            "url": "{{baseUrl}}/api/tarefas"
+          }
+        }
+      ]
+    },
+    {
+      "name": "GET",
+      "item": [
+        {
+          "name": "200 - Listar todas",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.test('X-Total-Count', () => pm.response.to.have.header('X-Total-Count'));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas" }
+        },
+        {
+          "name": "200 - Filtrar por status e prioridade",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas?status=PENDENTE&prioridade=ALTA" }
+        },
+        {
+          "name": "400 - Filtro inválido",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas?status=XYZ" }
+        },
+        {
+          "name": "200 - Buscar por id",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/{{id}}" }
+        },
+        {
+          "name": "404 - Id inexistente",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/9999" }
+        },
+        {
+          "name": "400 - Id não numérico",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/tarefas/abc" }
+        }
+      ]
+    },
+    {
+      "name": "PUT",
+      "item": [
+        {
+          "name": "200 - Atualizar tarefa",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200', () => pm.response.to.have.status(200));", "pm.test('status atualizado', () => pm.expect(pm.response.json().status).to.eql('EM_ANDAMENTO'));"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"titulo\": \"Estudar Spring Boot\",\n  \"descricao\": \"Unidade 2 - controladores\",\n  \"status\": \"EM_ANDAMENTO\",\n  \"prioridade\": \"ALTA\",\n  \"dataLimite\": \"2030-12-15\"\n}" },
+            "url": "{{baseUrl}}/api/tarefas/{{id}}"
+          }
+        },
+        {
+          "name": "400 - Sem status e prioridade",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('400', () => pm.response.to.have.status(400));"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Estudar Spring Boot\" }" },
+            "url": "{{baseUrl}}/api/tarefas/{{id}}"
+          }
+        },
+        {
+          "name": "404 - Id inexistente",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{ \"titulo\": \"Nada\", \"status\": \"PENDENTE\", \"prioridade\": \"BAIXA\" }" },
+            "url": "{{baseUrl}}/api/tarefas/9999"
+          }
+        }
+      ]
+    },
+    {
+      "name": "DELETE",
+      "item": [
+        {
+          "name": "204 - Excluir tarefa",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('204', () => pm.response.to.have.status(204));"] } }],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tarefas/{{id}}" }
+        },
+        {
+          "name": "404 - Excluir de novo (já não existe)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }],
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tarefas/{{id}}" }
+        }
+      ]
+    },
+    {
+      "name": "Casos gerais",
+      "item": [
+        {
+          "name": "405 - Método não suportado",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('405', () => pm.response.to.have.status(405));"] } }],
+          "request": { "method": "PATCH", "url": "{{baseUrl}}/api/tarefas/1" }
+        },
+        {
+          "name": "404 - Endpoint inexistente",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('404', () => pm.response.to.have.status(404));"] } }],
+          "request": { "method": "GET", "url": "{{baseUrl}}/api/inexistente" }
+        }
+      ]
+    }
+  ]
+}
