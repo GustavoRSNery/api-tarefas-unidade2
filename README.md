@@ -207,4 +207,39 @@ Todo erro tem o mesmo formato, para o cliente tratar de um jeito só:
 ### Manuais (Postman / Insomnia)
 
 Importe `docs/api-tarefas.postman_collection.json` no Postman ou no Insomnia (os dois aceitam esse formato).
-A coleção traz uma requisição para cada caso de sucesso e de falha acima. A criação guarda o `id` na variável `{{id}}`.
+A coleção traz uma requisição para cada caso de sucesso e de falha acima (20 requisições, 24 asserções).
+A criação guarda o `id` na variável `{{id}}`.
+
+## Esteira de testes (com ou sem Postman)
+
+Um único comando roda os testes JUnit e a coleção Postman, sobe a API sozinho e a derruba no final:
+
+```powershell
+.\scripts\testes.ps1              # Windows
+```
+```bash
+./scripts/testes.sh               # Linux / macOS / Git Bash
+```
+
+| Opção (ps1 / sh)            | Efeito                                                    |
+|-----------------------------|-----------------------------------------------------------|
+| `-SoJUnit` / `--so-junit`   | só os testes JUnit                                         |
+| `-SoPostman` / `--so-postman` | só a coleção Postman                                     |
+| `-Newman` / `--newman`      | usa o newman mesmo com o Postman CLI instalado             |
+| `-Porta 18080` / `PORTA=18080` | porta usada para subir a API durante os testes (padrão 18080) |
+
+O script escolhe o executor da coleção pelo que encontra instalado:
+
+1. **Postman CLI (`postman`)**: roda `postman collection run`. Se ainda não houver sessão, chama `postman login`
+   e **você digita a sua credencial no próprio CLI**. O script não lê, não recebe por parâmetro e não grava credenciais.
+   Ele também informa se o aplicativo Postman está instalado.
+2. **Sem o Postman CLI, mas com Node**: roda a mesma coleção com o [newman](https://github.com/postmanlabs/newman)
+   (`npx newman@6.2.1`), que não precisa de conta.
+3. **Sem Node**: roda só os testes JUnit, que já cobrem todos os endpoints.
+
+Os relatórios ficam em `target/surefire-reports/` (JUnit) e em `target/postman/junit.xml` (coleção).
+
+### Integração contínua
+
+`.github/workflows/testes.yml` roda a mesma esteira no GitHub Actions a cada push e pull request:
+`mvnw verify` e depois a coleção via newman, sem nenhuma conta. Os relatórios ficam anexados à execução.
